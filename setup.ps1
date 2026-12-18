@@ -40,9 +40,9 @@ function Sync-Scripts {
     @{ rel = "profiles/devops.ps1";    out = (Join-Path $ProfilesDir "devops.ps1") }
   )
 
-<#  foreach ($f in $files) {
+  foreach ($f in $files) {
     Download-File "$RepoRawBase/$($f.rel)" $f.out
-  }#>
+  }
 }
 
 function Run-Profile($ScriptName) {
