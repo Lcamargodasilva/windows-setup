@@ -64,7 +64,7 @@ Isso irá:
 Ao executar, você verá algo como:
 
 ```
-Windows Setup (Winget) — Menu Principal
+Windows Setup (Winget) - Menu Principal
 
 1) Básicos (Usuário)
 2) Suporte de TI

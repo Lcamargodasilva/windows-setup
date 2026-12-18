@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script>document.documentElement.classList.add("js");</script>
+<title>windows-setup - Setup automatizado do Windows com Winget</title>
+<meta name="description" content="Pós-formatação rápida do Windows 10/11 com um único comando no PowerShell. Perfis para Usuário, Suporte TI, Dev Frontend, Backend e DevOps. Zero dependência de Git." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1424'/%3E%3Cpath d='M8 10l6 6-6 6M15 22h9' stroke='%2338bdf8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="windows-setup - início">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6M12 18h8"/></svg>
+      </span>
+      <span>windows-setup</span>
+      <span class="repo">/ winget</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#demo">Demo</a></li>
+      <li><a href="#perfis">Perfis</a></li>
+      <li><a href="#comousar">Como usar</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="https://github.com/Lcamargodasilva/windows-setup" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        GitHub
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span><span>Setup automatizado · Winget nativo do Windows</span></span>
+      <h1>O Windows pronto para uso com <span class="grad">um único comando</span></h1>
+      <p class="lead">
+        O <b>windows-setup</b> automatiza a pós-formatação do Windows 10/11 com Winget:
+        sem instalar Git, sem clonar repositório. Abra o PowerShell, cole o comando e
+        escolha os softwares no menu interativo.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/Lcamargodasilva/windows-setup" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Ver repositório
+        </a>
+        <a class="btn btn-ghost" href="#demo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6M12 18h8"/></svg>
+          Testar a demo
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>5</b><span>perfis prontos</span></div>
+        <div class="stat"><b>1</b><span>comando para iniciar</span></div>
+        <div class="stat"><b>0</b><span>dependência de Git</span></div>
+        <div class="stat"><b>Winget</b><span>nativo do Windows</span></div>
+      </div>
+    </div>
+
+    <div class="term-card reveal">
+      <div class="term-bar">
+        <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+        <span class="title">PowerShell - Administrador</span>
+      </div>
+      <div class="term-body">
+        <div class="t-line"><span class="prompt">PS C:\Users\Voce&gt;</span> <span class="t-info"># cole o comando abaixo e pressione Enter</span></div>
+        <div class="cmd-block">
+          <code>iwr -useb https://raw.githubusercontent.com/Lcamargodasilva/windows-setup/main/setup.ps1 | iex</code>
+          <button class="copy-btn" data-copy="iwr -useb https://raw.githubusercontent.com/Lcamargodasilva/windows-setup/main/setup.ps1 | iex" aria-label="Copiar comando">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copiar</span>
+          </button>
+        </div>
+        <div class="t-line"><span class="t-info">→ Baixando scripts do repositório...</span></div>
+        <div class="t-line"><span class="t-info">→ Cache local: %TEMP%\windows-setup</span></div>
+        <div class="t-line"><span class="t-ok">✓ Menu principal carregado no terminal</span></div>
+        <div class="t-line term-note"><b>Sem Git.</b> <b>Sem clone.</b> O script busca tudo direto do GitHub.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= RECURSOS ======================= -->
+<section class="section" id="recursos">
+  <div class="wrap">
+    <div class="eyebrow reveal">Recursos</div>
+    <h2 class="reveal">Pós-formatação sem repetição manual</h2>
+    <p class="sub reveal">Cada recurso existe para cortar trabalho depois que a máquina é formatada: do primeiro comando ao gerenciamento contínuo dos pacotes.</p>
+    <div class="feat-grid">
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6M12 18h8"/></svg></div>
+        <h3>Um comando só</h3>
+        <p>O <code>iwr | iex</code> baixa os scripts do GitHub, cria o cache local e já exibe o menu principal.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg></div>
+        <h3>Zero dependência de Git</h3>
+        <p>Não é preciso instalar Git nem clonar nada: o PowerShell baixa os arquivos do próprio repositório do projeto.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></div>
+        <h3>Menus interativos</h3>
+        <p>Instale aplicativo por aplicativo ou use <code>A) Instalar TODOS</code> dentro de cada perfil.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg></div>
+        <h3>Perfis dedicados</h3>
+        <p>Usuário comum, Suporte de TI, Frontend, Backend e DevOps/Infra, cada um com seu próprio submenu.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Logs organizados</h3>
+        <p>Diagnóstico em <code>%TEMP%\windows-setup\logs</code>: um arquivo por execução e registros separados por pacote e tentativa.</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"/></svg></div>
+        <h3>Atualização em lote</h3>
+        <p>A opção <code>U) Atualizar tudo</code> executa <code>winget upgrade --all --source winget</code> em um submenu só.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DEMO ======================= -->
+<section class="section" id="demo">
+  <div class="wrap">
+    <div class="eyebrow reveal">Demo interativa</div>
+    <h2 class="reveal">Navegue pelo menu como no PowerShell</h2>
+    <p class="sub reveal">Clique nas opções abaixo para simular o menu principal, os submenus por perfil e as instalações. É apenas uma demonstração no navegador - nada é baixado no seu computador.</p>
+    <div class="demo-grid">
+      <div class="demo-side reveal">
+        <h3>Como funciona na prática</h3>
+        <p>O menu principal lista os cinco perfis. Ao entrar em um perfil, aparecem os aplicativos, a instalação de todos e a atualização de tudo.</p>
+        <ul class="demo-list">
+          <li><span class="n">1</span><span><b>Menu principal</b><span>Escolha o perfil que combina com a máquina.</span></span></li>
+          <li><span class="n">2</span><span><b>Submenu do perfil</b><span>Instale itens individuais, use A para todos ou U para atualizar tudo.</span></span></li>
+          <li><span class="n">3</span><span><b>Winget por baixo</b><span>Cada instalação usa winget install com a fonte winget, sem tocar em outras fontes.</span></span></li>
+        </ul>
+      </div>
+      <div class="term-card demo-terminal reveal">
+        <div class="term-bar">
+          <span class="tl r"></span><span class="tl y"></span><span class="tl g"></span>
+          <span class="title">windows-setup - menu principal (demo)</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+        <div class="demo-toolbar">
+          <span class="hint">clique em uma opção do menu</span>
+          <button class="mini-btn" id="termReset">↺ Reiniciar demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PERFIS ======================= -->
+<section class="section" id="perfis">
+  <div class="wrap">
+    <div class="eyebrow reveal">Perfis</div>
+    <h2 class="reveal">Cinco ambientes prontos para usar</h2>
+    <p class="sub reveal">Cada perfil reúne os pacotes mais comuns daquele cenário. É possível editar a lista de pacotes no repositório para adequar à sua realidade.</p>
+    <div class="prof-grid" id="profGrid"></div>
+  </div>
+</section>
+
+<!-- ======================= COMO USAR ======================= -->
+<section class="section" id="comousar">
+  <div class="wrap">
+    <div class="eyebrow reveal">Como usar</div>
+    <h2 class="reveal">Três passos depois de formatar</h2>
+    <p class="sub reveal">Ideal para uso pessoal, times de TI, padronização de máquinas e ambientes corporativos.</p>
+    <div class="how-grid">
+      <div class="steps">
+        <div class="step reveal">
+          <span class="num">1</span>
+          <span><b>Abra o PowerShell</b><span>Preferencialmente como <span class="t-key" style="color:var(--amber)">Administrador</span>, no menu Iniciar do Windows 10 ou 11.</span></span>
+        </div>
+        <div class="step reveal">
+          <span class="num">2</span>
+          <span><b>Cole o comando one-liner</b><span>Pressione Enter. O script cria o cache em <code>%TEMP%\windows-setup</code> e baixa <code>lib</code> + <code>profiles</code>.</span></span>
+        </div>
+        <div class="step reveal">
+          <span class="num">3</span>
+          <span><b>Escolha no menu</b><span>Selecione o perfil, marque os aplicativos ou use <code>A)</code> para instalar tudo e <code>U)</code> para atualizar tudo.</span></span>
+        </div>
+      </div>
+      <div class="req-card reveal">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l1 4h4l-2 14H6L4 7h4z"/></svg>
+          Requisitos
+        </h3>
+        <ul class="req-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Windows 10 ou Windows 11 (64 bits)</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Winget instalado (App Installer). Confira com <code>winget --version</code></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            <span>Sem Git prévio: o download dos scripts usa apenas o PowerShell</span>
+          </li>
+        </ul>
+        <div class="callout">
+          <b>Windows Sandbox:</b> a Microsoft Store pode estar indisponível nesse ambiente. O projeto força a fonte <code>winget</code>, evitando erros da fonte <code>msstore</code>.
+        </div>
+        <div class="check-code">PS C:\&gt; winget --version<br />v1.x.x &nbsp;<span style="color:var(--faint)"># saída esperada: uma versão do Winget</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SEGURANÇA ======================= -->
+<section class="section" id="seguranca">
+  <div class="wrap">
+    <div class="eyebrow reveal">Segurança</div>
+    <h2 class="reveal">Auditável e sem ação destrutiva</h2>
+    <p class="sub reveal">O escopo é enxuto por design: apenas instalar e atualizar pacotes via Winget, com código público para revisão.</p>
+    <div class="sec-grid">
+      <div class="sec-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+        <span><b>Repositório público e auditável</b><span>Todos os scripts ficam visíveis no GitHub para revisão antes de executar.</span></span>
+      </div>
+      <div class="sec-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/></svg>
+        <span><b>Nenhuma ação destrutiva</b><span>Não há remoção de programas, limpeza de registro ou alteração de configurações do sistema.</span></span>
+      </div>
+      <div class="sec-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l6 6-6 6M12 18h8"/></svg>
+        <span><b>Apenas comandos Winget</b><span>O fluxo usa somente <code>winget install</code> e <code>winget upgrade</code>; <code>winget --info</code> e <code>winget source list</code> são diagnósticos, sem redefinir fontes.</span></span>
+      </div>
+      <div class="sec-item reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/></svg>
+        <span><b>Scripts do próprio projeto</b><span>Os arquivos baixados vêm exclusivamente do repositório do windows-setup, não de fontes externas desconhecidas.</span></span>
+      </div>
+    </div>
+    <div class="sec-cmd reveal">
+      <span class="row"><span class="ok">✓</span><code>winget install --id &lt;Pacote&gt; --source winget -e</code></span>
+      <span class="row"><span class="ok">✓</span><code>winget upgrade --all --source winget</code></span>
+      <span class="row"><span class="ok">✓</span><code>winget --info  ·  winget source list</code><span style="color:var(--faint);font-size:12px">(diagnóstico apenas)</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA FINAL ======================= -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Pronto para formatar e já sair funcionando?</h2>
+      <p>Copie o comando, cole no PowerShell e escolha os softwares. O projeto é open source sob licença MIT e aceita ajustes de pacotes conforme a sua realidade.</p>
+      <div class="cmd-block">
+        <code>iwr -useb https://raw.githubusercontent.com/Lcamargodasilva/windows-setup/main/setup.ps1 | iex</code>
+        <button class="copy-btn" data-copy="iwr -useb https://raw.githubusercontent.com/Lcamargodasilva/windows-setup/main/setup.ps1 | iex" aria-label="Copiar comando">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Copiar</span>
+        </button>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://github.com/Lcamargodasilva/windows-setup" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12v3.14c0 .3.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+          Abrir repositório no GitHub
+        </a>
+        <a class="btn btn-ghost" href="#perfis">Ver perfis de software</a>
+      </div>
+      <div class="chips">
+        <span class="chip">Uso pessoal</span>
+        <span class="chip">Times de TI</span>
+        <span class="chip">Padronização de máquinas</span>
+        <span class="chip">Ambientes corporativos</span>
+        <span class="chip">Licença MIT</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="wrap foot-inner">
+    <div class="foot-author">
+      <span class="avatar"><img alt="Avatar de Lcamargodasilva" src="data:image/jpeg;base64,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"></span>
+      <span>
+        <b>Lcamargodasilva</b>
+      </span>
+    </div>
+    <div class="foot-copy">
+      © <span id="year"></span> windows-setup · Feito com PowerShell + Winget · Automatize a pós-formatação do Windows 10/11.
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>
